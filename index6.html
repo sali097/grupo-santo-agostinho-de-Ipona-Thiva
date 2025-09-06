@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo Santo Agostinho de Ipona</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: #fafafa;
+      color: #222;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(90deg, #8b0000, #006400);
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      text-shadow: 2px 2px 5px #000;
+    }
+    header p {
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+    nav {
+      background: #8b0000;
+      text-align: center;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 16px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 3rem 2rem;
+    }
+    .card {
+      background: white;
+      margin: 2rem 0;
+      padding: 2rem;
+      border-radius: 14px;
+      border-left: 10px solid #8b0000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    h2 { color: #8b0000; margin-bottom: 1rem; }
+    h3 { color: #006400; }
+    .quiz button { background: #006400; color: white; border: none; padding: 0.7rem 1.4rem; border-radius: 6px; cursor: pointer; margin-top: 0.5rem; font-size: 1rem; }
+    .quiz button:hover { background: #228b22; }
+    blockquote { font-style: italic; background: #f8f8f8; padding: 1rem; border-left: 5px solid #006400; margin: 1.5rem 0; }
+
+    /* Chat */
+    .chatbox { background: #111; color: #fff; border-radius: 10px; padding: 1rem; height: 300px; overflow-y: auto; margin-bottom: 1rem; border: 2px solid #8b0000; }
+    .chatbox p { margin: 0.5rem 0; }
+    .chat-user { text-align: right; color: #fff; }
+    .chat-bot { text-align: left; color: #ff9999; }
+    .chat-input { display: flex; gap: 0.5rem; }
+    .chat-input input { flex: 1; padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; }
+    .chat-input button { background: #8b0000; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; }
+    .chat-input button:hover { background: #a50000; }
+
+    /* Comentários */
+    .comentarios-form input, .comentarios-form textarea { width: 100%; padding: 0.7rem; margin-bottom: 0.8rem; border-radius: 6px; border: 1px solid #ccc; }
+    .comentarios-form button { background: #006400; color: white; padding: 0.7rem 1.2rem; border: none; border-radius: 6px; cursor: pointer; }
+    .comments-list { margin-top: 1rem; }
+    .comment-item { background: #f9f9f9; padding: 1rem; border-radius: 8px; margin-bottom: 0.8rem; border-left: 4px solid #8b0000; }
+    .comment-meta { font-size: 0.9rem; color: #555; margin-bottom: 0.4rem; }
+    .comment-text { margin-bottom: 0.6rem; }
+    .comment-actions button { background: transparent; border: none; color: #8b0000; cursor: pointer; margin-right: 0.6rem; }
+    .reply-list { margin-top: 0.8rem; margin-left: 1rem; }
+    .reply-item { background: #fff; padding: 0.6rem; border-radius: 6px; border-left: 3px solid #006400; margin-bottom: 0.5rem; }
+    .reply-box { margin-top: 0.6rem; }
+    .small { font-size: 0.9rem; color: #666; }
+
+    footer { background: #222; color: white; text-align: center; padding: 2rem; margin-top: 3rem; }
+    footer p { margin: 0.5rem 0; }
+
+    @media (max-width: 700px) {
+      header h1 { font-size: 1.8rem; }
+      section { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Grupo Santo Agostinho de Ipona</h1>
+    <p>“Unidos pela fé, guiados pela esperança, fortalecidos pelo amor.”</p>
+  </header>
+
+  <nav>
+    <a href="#historia">História</a>
+    <a href="#missao">Missão</a>
+    <a href="#citacoes">Palavras</a>
+    <a href="#historias">Histórias Bíblicas</a>
+    <a href="#jogos">Jogos</a>
+    <a href="#chat">Chat</a>
+    <a href="#comentarios">Comentários</a>
+    <a href="#hino">Hino do Amor</a>
+  </nav>
+
+  <section id="historia">
+    <div class="card">
+      <h2>História do Grupo</h2>
+      <p>O Grupo Santo Agostinho de Ipona nasceu na <strong>Paróquia do Espírito Santo da Tchiva</strong>, fundado pelo Seminarista <strong>Gabriel</strong>. Desde o início, sempre teve como missão formar adolescentes e jovens na fé, criando um ambiente de amizade, espiritualidade e partilha.</p>
+      <p>Atualmente é liderado pelo chefe <strong>Zacarias Tchindemba</strong>, que conduz o grupo com dedicação e zelo, mantendo viva a chama da fé que une todos os membros.</p>
+    </div>
+  </section>
+
+  <section id="missao">
+    <div class="card">
+      <h2>Missão e Valores</h2>
+      <p>Nossa missão é <em>educar na fé, formar no amor e inspirar na esperança</em>. Queremos que cada jovem encontre no grupo um espaço de crescimento espiritual e humano.</p>
+      <ul>
+        <li>📖 Crescimento na Palavra de Deus</li>
+        <li>🤝 Amizade verdadeira em Cristo</li>
+        <li>🔥 Espírito de serviço e comunhão</li>
+        <li>❤️ Amor sem medidas, como ensinou Santo Agostinho</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="citacoes">
+    <div class="card">
+      <h2>Palavras que Inspiram</h2>
+      <blockquote>“A medida do amor é amar sem medida.” – Santo Agostinho</blockquote>
+      <blockquote>“O amor jamais acaba.” (1 Coríntios 13:8)</blockquote>
+      <blockquote>“Onde está o vosso tesouro, aí estará também o vosso coração.” (Mateus 6:21)</blockquote>
+      <blockquote>“Aqueles que caminharam connosco na fé jamais serão esquecidos.” – Santo Agostinho</blockquote>
+    </div>
+  </section>
+
+  <section id="historias">
+    <div class="card">
+      <h2>Histórias Bíblicas Inesquecíveis</h2>
+      <h3>🌟 A Fé de Abraão</h3>
+      <p>Abraão acreditou em Deus contra toda a esperança, tornando-se pai de uma grande nação (Gênesis 15).</p>
+      <h3>🦁 Daniel na Cova dos Leões</h3>
+      <p>Fiel até o fim, Daniel foi protegido por anjos e saiu ileso da cova (Daniel 6).</p>
+      <h3>🌊 Jesus Acalma a Tempestade</h3>
+      <p>No meio da tempestade, Jesus disse: "Acalma-te!", e o vento obedeceu (Marcos 4:39).</p>
+    </div>
+  </section>
+
+  <section id="jogos">
+    <div class="card">
+      <h2>Jogos Bíblicos</h2>
+      <div class="quiz">
+        <p><strong>Pergunta:</strong> Quem foi lançado na cova dos leões?</p>
+        <button onclick="alert('Resposta: Daniel!')">Ver Resposta</button>
+      </div>
+      <div class="quiz">
+        <p><strong>Pergunta:</strong> Quantos mandamentos Deus entregou a Moisés?</p>
+        <button onclick="alert('Resposta: 10 Mandamentos!')">Ver Resposta</button>
+      </div>
+      <div class="quiz">
+        <p><strong>Pergunta:</strong> Quem traiu Jesus por 30 moedas?</p>
+        <button onclick="alert('Resposta: Judas Iscariotes!')">Ver Resposta</button>
+      </div>
+      <div class="quiz">
+        <p><strong>Pergunta:</strong> Quem construiu a arca?</p>
+        <button onclick="alert('Resposta: Noé!')">Ver Resposta</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="chat">
+    <div class="card">
+      <h2>Chat com o Grupo</h2>
+      <div class="chatbox" id="chatbox"></div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Escreva sua mensagem...">
+        <button onclick="sendMessage()">Enviar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="comentarios">
+    <div class="card">
+      <h2>Comentários e Respostas</h2>
+      <div class="comentarios-form">
+        <input type="text" id="commentName" placeholder="Seu nome (opcional)">
+        <textarea id="commentText" placeholder="Escreva seu comentário..."></textarea>
+        <button onclick="submitComment()">Publicar Comentário</button>
+      </div>
+
+      <div class="comments-list" id="commentsList">
+        <!-- Comentários serão renderizados aqui -->
+      </div>
+    </div>
+  </section>
+
+  <section id="hino">
+    <div class="card">
+      <h2>O Hino do Amor (1 Coríntios 13)</h2>
+      <p><em>“Ainda que eu falasse as línguas dos homens e dos anjos, se não tivesse amor, seria como o bronze que soa ou como o címbalo que retine.  
+      O amor é paciente, é bondoso. Não arde em ciúmes, não se vangloria, não se ensoberbece.  
+      Tudo sofre, tudo crê, tudo espera, tudo suporta.  
+      O amor jamais acaba.”</em></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Grupo Santo Agostinho de Ipona</p>
+    <p>Paróquia do Espírito Santo da Tchiva | Unidos na Fé, Esperança e Amor</p>
+    <p>Twapandula – Obrigado – Thank You – Ευχαριστώ – Gratias</p>
+  </footer>
+
+  <script>
+    // Chatbot (mantido)
+    const biblicalQuotes = [
+      "O Senhor é meu pastor; nada me faltará. (Salmos 23:1)",
+      "Tudo posso naquele que me fortalece. (Filipenses 4:13)",
+      "O amor é paciente, é bondoso. (1 Coríntios 13:4)",
+      "Buscai primeiro o Reino de Deus. (Mateus 6:33)",
+      "Deus é amor. (1 João 4:8)"
+    ];
+
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const chatbox = document.getElementById('chatbox');
+      const userMessage = input.value.trim();
+      if (!userMessage) return;
+
+      const userDiv = document.createElement('p');
+      userDiv.className = 'chat-user';
+      userDiv.textContent = userMessage;
+      chatbox.appendChild(userDiv);
+
+      input.value = '';
+
+      let response = "Obrigado pela sua mensagem! Que a fé guie os seus passos.";
+      if (Math.random() < 0.25) {
+        response = "📖 " + biblicalQuotes[Math.floor(Math.random() * biblicalQuotes.length)];
+      }
+
+      setTimeout(() => {
+        const botDiv = document.createElement('p');
+        botDiv.className = 'chat-bot';
+        botDiv.textContent = response;
+        chatbox.appendChild(botDiv);
+        chatbox.scrollTop = chatbox.scrollHeight;
+      }, 700);
+    }
+
+    // Comentários com respostas (armazenamento local)
+    const COMMENTS_KEY = 'ipona_comments_v1';
+    let comments = [];
+
+    function loadComments() {
+      try {
+        const data = localStorage.getItem(COMMENTS_KEY);
+        comments = data ? JSON.parse(data) : [];
+      } catch (e) {
+        comments = [];
+      }
+      renderComments();
+    }
+
+    function saveComments() {
+      localStorage.setItem(COMMENTS_KEY, JSON.stringify(comments));
+    }
+
+    function submitComment() {
+      const name = document.getElementById('commentName').value.trim() || 'Anónimo';
+      const text = document.getElementById('commentText').value.trim();
+      if (!text) { alert('Escreva uma mensagem antes de publicar.'); return; }
+
+      const comment = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2,8),
+        name,
+        text,
+        time: Date.now(),
+        replies: []
+      };
+      comments.unshift(comment);
+      saveComments();
+      renderComments();
+      document.getElementById('commentName').value = '';
+      document.getElementById('commentText').value = '';
+    }
+
+    function renderComments() {
+      const list = document.getElementById('commentsList');
+      list.innerHTML = '';
+      if (comments.length === 0) {
+        list.innerHTML = '<p class="small">Ainda não há comentários. Seja o primeiro a escrever.</p>';
+        return;
+      }
+
+      comments.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'comment-item';
+        const meta = document.createElement('div');
+        meta.className = 'comment-meta';
+        meta.textContent = `${c.name} • ${new Date(c.time).toLocaleString()}`;
+
+        const text = document.createElement('div');
+        text.className = 'comment-text';
+        text.textContent = c.text;
+
+        const actions = document.createElement('div');
+        actions.className = 'comment-actions';
+        const replyBtn = document.createElement('button');
+        replyBtn.textContent = 'Responder';
+        replyBtn.onclick = () => toggleReplyBox(c.id);
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Apagar';
+        delBtn.onclick = () => { if(confirm('Apagar este comentário?')) deleteComment(c.id); };
+        actions.appendChild(replyBtn);
+        actions.appendChild(delBtn);
+
+        div.appendChild(meta);
+        div.appendChild(text);
+        div.appendChild(actions);
+
+        // Reply box (hidden)
+        const replyBox = document.createElement('div');
+        replyBox.className = 'reply-box';
+        replyBox.id = 'reply-box-' + c.id;
+        replyBox.style.display = 'none';
+        replyBox.innerHTML = `
+          <input type="text" id="replyName-${c.id}" placeholder="Seu nome (opcional)" />
+          <textarea id="replyText-${c.id}" placeholder="Escreva sua resposta..."></textarea>
+          <button onclick="submitReply('${c.id}')">Publicar Resposta</button>
+        `;
+        div.appendChild(replyBox);
+
+        // Replies list
+        const repliesDiv = document.createElement('div');
+        repliesDiv.className = 'reply-list';
+        if (c.replies && c.replies.length) {
+          c.replies.forEach(r => {
+            const rdiv = document.createElement('div');
+            rdiv.className = 'reply-item';
+            rdiv.innerHTML = `<div class="small"><strong>${r.name}</strong> • ${new Date(r.time).toLocaleString()}</div><div>${r.text}</div><div class="small"><button onclick="deleteReply('${c.id}','${r.id}')">Apagar</button></div>`;
+            repliesDiv.appendChild(rdiv);
+          });
+        }
+
+        div.appendChild(repliesDiv);
+        list.appendChild(div);
+      });
+    }
+
+    function toggleReplyBox(commentId) {
+      const box = document.getElementById('reply-box-' + commentId);
+      if (!box) return;
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function submitReply(commentId) {
+      const nameEl = document.getElementById('replyName-' + commentId);
+      const textEl = document.getElementById('replyText-' + commentId);
+      const name = nameEl.value.trim() || 'Anónimo';
+      const text = textEl.value.trim();
+      if (!text) { alert('Escreva uma resposta antes de publicar.'); return; }
+
+      const comment = comments.find(c => c.id === commentId);
+      if (!comment) return;
+      const reply = { id: Date.now().toString(36) + Math.random().toString(36).slice(2,8), name, text, time: Date.now() };
+      comment.replies = comment.replies || [];
+      comment.replies.push(reply);
+      saveComments();
+      renderComments();
+    }
+
+    function deleteComment(commentId) {
+      comments = comments.filter(c => c.id !== commentId);
+      saveComments();
+      renderComments();
+    }
+
+    function deleteReply(commentId, replyId) {
+      const comment = comments.find(c => c.id === commentId);
+      if (!comment) return;
+      comment.replies = (comment.replies || []).filter(r => r.id !== replyId);
+      saveComments();
+      renderComments();
+    }
+
+    // Load on start
+    window.addEventListener('DOMContentLoaded', () => {
+      loadComments();
+      // prefill chat with greeting
+      const chatbox = document.getElementById('chatbox');
+      chatbox.innerHTML = '<p class="chat-bot">🤖 Olá! Sou o assistente do Grupo Santo Agostinho. Pergunte-me algo!</p>';
+    });
+  </script>
+
+</body>
+</html>
